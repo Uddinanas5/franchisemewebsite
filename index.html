@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FranchiseMe - The Duolingo of Franchising</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange-primary: #DA7756;
+            --orange-light: #E8967A;
+            --teal-secondary: #5B8A8A;
+            --beige-bg: #F5F0E8;
+            --beige-light: #FAF8F5;
+            --charcoal: #2A2624;
+            --charcoal-soft: #4A4644;
+            --white: #FFFFFF;
+            --shadow-orange: rgba(218, 119, 86, 0.15);
+            --shadow-soft: rgba(42, 38, 36, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--beige-light);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Grain Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: 9999;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            background: rgba(250, 248, 245, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(218, 119, 86, 0.1);
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange-primary);
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.75rem;
+            background: var(--orange-primary);
+            color: white;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow-orange);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow-orange);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8rem 3rem 6rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(218, 119, 86, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: slideInLeft 1s ease forwards 0.2s;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(91, 138, 138, 0.1);
+            color: var(--teal-secondary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(91, 138, 138, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--orange-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--charcoal-soft);
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            padding: 1.25rem 2.5rem;
+            background: var(--orange-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px var(--shadow-orange);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px var(--shadow-orange);
+        }
+
+        .btn-secondary {
+            padding: 1.25rem 2.5rem;
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: white;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(218, 119, 86, 0.2);
+        }
+
+        .stat-item h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--charcoal-soft);
+            font-size: 0.875rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            opacity: 0;
+            animation: slideInRight 1s ease forwards 0.4s;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(218, 119, 86, 0.15);
+            box-shadow: 0 20px 60px var(--shadow-soft);
+            position: relative;
+        }
+
+        .dashboard-preview {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #FAF8F5 0%, #F5F0E8 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-preview::before {
+            content: 'AI';
+            position: absolute;
+            font-size: 8rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            color: var(--orange-primary);
+            opacity: 0.05;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 30px var(--shadow-soft);
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            right: -15%;
+            animation-delay: 2s;
+        }
+
+        .floating-card h4 {
+            font-size: 0.875rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .floating-card .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 8rem 3rem;
+            background: white;
+            position: relative;
+        }
+
+        .problem-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--orange-primary), transparent);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--orange-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.25rem;
+            color: var(--charcoal-soft);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .problem-card {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .problem-card.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .problem-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .problem-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card p {
+            color: var(--charcoal-soft);
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 8rem 3rem;
+            background: var(--beige-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .feature-card:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        .feature-card:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+
+        .feature-card:nth-child(6) {
+            animation-delay: 0.75s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow-soft);
+            border-color: var(--orange-primary);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--charcoal-soft);
+            line-height: 1.7;
+        }
+
+        /* Audience Split Section */
+        .audience-section {
+            padding: 8rem 3rem;
+            background: white;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .audience-card {
+            background: var(--beige-light);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .audience-card.visible {
+            animation: scaleIn 0.8s ease forwards;
+        }
+
+        .audience-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--orange-primary) 0%, transparent 70%);
+            opacity: 0.05;
+        }
+
+        .audience-tag {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: var(--orange-primary);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .audience-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .audience-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .audience-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(218, 119, 86, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .audience-features li::before {
+            content: '✓';
+            color: var(--orange-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 8rem 3rem;
+            background: var(--charcoal);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -25%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(218, 119, 86, 0.1) 0%, transparent 60%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stats-item.visible {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .stats-item:nth-child(2) { animation-delay: 0.15s; }
+        .stats-item:nth-child(3) { animation-delay: 0.3s; }
+        .stats-item:nth-child(4) { animation-delay: 0.45s; }
+
+        .stats-item h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3.5rem;
+            color: var(--orange-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-item p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.125rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-light) 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .app-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .badge-btn {
+            background: white;
+            color: var(--charcoal);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .badge-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand h3 {
+            font-size: 1.75rem;
+            color: var(--orange-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange-light);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                transform: translateX(-50px);
+            }
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            from {
+                transform: translateX(50px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .app-badges {
+                flex-direction: column;
+            }
+
+            .badge-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">FranchiseMe</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#for-you">Solutions</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#download" class="nav-cta">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">The Duolingo of Franchising</span>
+                <h1>Scale Your Franchise with AI-Powered Intelligence</h1>
+                <p class="hero-subtitle">Transform franchise management from chaos to clarity. One platform for onboarding, training, analytics, and growth.</p>
+                <div class="hero-cta-group">
+                    <button class="btn-primary">Start Free Trial</button>
+                    <button class="btn-secondary">Watch Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>94%</h3>
+                        <p>Faster Onboarding</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>$2.4M</h3>
+                        <p>Avg. Revenue Increase</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Franchises Scaled</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card">
+                    <div class="dashboard-preview">
+                        <!-- Floating Cards -->
+                        <div class="floating-card floating-card-1">
+                            <h4>AI Risk Score</h4>
+                            <span class="value">87/100</span>
+                        </div>
+                        <div class="floating-card floating-card-2">
+                            <h4>Monthly Revenue</h4>
+                            <span class="value">$142K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">The Challenge</div>
+                <h2 class="section-title">Franchise Management Shouldn't Be This Hard</h2>
+                <p class="section-description">Traditional franchise operations are drowning in spreadsheets, missed communications, and manual workflows. There's a better way.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📊</div>
+                    <h3>Scattered Data, Zero Insights</h3>
+                    <p>Franchisors juggle multiple tools for tasks, documents, training, and payments. No single source of truth means missed opportunities and reactive decisions instead of proactive growth.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🎯</div>
+                    <h3>Complex Onboarding Kills Momentum</h3>
+                    <p>New franchisees face an 11-stage journey with overwhelming documentation, unclear next steps, and delayed launches. The result? Frustrated owners and delayed revenue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">Platform Features</div>
+                <h2 class="section-title">Everything You Need to Scale</h2>
+                <p class="section-description">AI-powered tools that turn franchise complexity into competitive advantage.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Assistant</h3>
+                    <p>Four specialized AI modes: onboarding guidance, document analysis, training coaching, and 24/7 support. Your franchisees always have answers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Smart Pipeline</h3>
+                    <p>Visual tracking through all 11 franchise stages. Real-time progress monitoring with automated task assignments and milestone celebrations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Revenue Analytics</h3>
+                    <p>AI-powered forecasting with MRR/ARR tracking, collection rate monitoring, and anomaly detection. Know your numbers before they become problems.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Interactive Training</h3>
+                    <p>Adaptive learning modules with AI-generated quizzes, progress tracking, and certifications. Make training engaging, not exhausting.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Smart Documents</h3>
+                    <p>Centralized FDD management with e-signatures, compliance tracking, and AI-powered analysis that highlights key terms and obligations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-Time Sync</h3>
+                    <p>Instant communication via support tickets, activity feeds, and automated notifications. Everyone stays aligned without endless email chains.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section id="for-you" class="audience-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">Built For Both Sides</div>
+                <h2 class="section-title">One Platform, Two Powerful Experiences</h2>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <span class="audience-tag">For Franchisors</span>
+                    <h3>Scale Smarter, Not Harder</h3>
+                    <p>Manage your entire franchise network with data-driven intelligence and automated workflows.</p>
+                    <ul class="audience-features">
+                        <li>Pipeline visibility across all franchisees</li>
+                        <li>AI risk scoring for success prediction</li>
+                        <li>Automated royalty tracking & collection</li>
+                        <li>Performance analytics & rankings</li>
+                        <li>Task automation & delegation</li>
+                        <li>Revenue forecasting with 95% accuracy</li>
+                    </ul>
+                </div>
+                <div class="audience-card">
+                    <span class="audience-tag">For Franchisees</span>
+                    <h3>Your Success, Simplified</h3>
+                    <p>Navigate the franchise journey with clear guidance, structured training, and direct support.</p>
+                    <ul class="audience-features">
+                        <li>Visual progress dashboard from signing to opening</li>
+                        <li>24/7 AI assistant for instant answers</li>
+                        <li>Interactive training with certifications</li>
+                        <li>One-tap access to all documents</li>
+                        <li>Direct franchisor support tickets</li>
+                        <li>Transparent royalty statements</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label" style="color: var(--orange-light);">Proven Results</div>
+                <h2 class="section-title" style="color: white;">The Numbers Speak for Themselves</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <h3>94%</h3>
+                    <p>Faster Onboarding</p>
+                </div>
+                <div class="stats-item">
+                    <h3>$2.4M</h3>
+                    <p>Avg Revenue Increase</p>
+                </div>
+                <div class="stats-item">
+                    <h3>87%</h3>
+                    <p>Collection Rate</p>
+                </div>
+                <div class="stats-item">
+                    <h3>500+</h3>
+                    <p>Active Franchises</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="download" class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Franchise?</h2>
+            <p>Join 500+ franchises already scaling smarter with FranchiseMe. Start your free trial today—no credit card required.</p>
+            <div class="app-badges">
+                <a href="#" class="badge-btn">
+                    <span>📱</span>
+                    <span>Download for iOS</span>
+                </a>
+                <a href="#" class="badge-btn">
+                    <span>🤖</span>
+                    <span>Download for Android</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>FranchiseMe</h3>
+                <p>The AI-powered platform transforming franchise management. From onboarding to operations, we make scaling your franchise simple.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Roadmap</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 FranchiseMe. All rights reserved. Built with ❤️ for franchise success.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.problem-card, .feature-card, .audience-card, .stats-item');
+            animatedElements.forEach(el => observer.observe(el));
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Parallax effect for hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero::before');
+            if (hero && scrolled < window.innerHeight) {
+                document.querySelector('.hero').style.setProperty('--scroll', scrolled * 0.5 + 'px');
+            }
+        });
+    </script>
+</body>
+</html>
